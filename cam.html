@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consejo de Desarrollo del CESFAM de Alerce - Información sobre reuniones, acuerdos y participación ciudadana en salud">
+  <title>Consejo de Salud CESFAM Alerce</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --bg-primary: #3AAFA9;
+      --bg-secondary: #121826;
+      --bg-tertiary: #1a2332;
+      --text-primary: #1f1717;
+      --text-secondary: #a0aec0;
+      --accent-primary: #00ff9f;
+      --accent-secondary: #00d4ff;
+      --border-color: #2d3748;
+      --code-bg: #0d1117;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    .navbar, footer {
+      background: var(--bg-secondary) !important;
+      color: var(--text-primary);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #222;
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      color: var(--accent-primary);
+      border-bottom: 3px solid var(--accent-secondary);
+      display: inline-block;
+      padding-bottom: .5rem;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .card, .member-card, .card-body {
+      background: var(--bg-tertiary) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+
+    .card-title {
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .btn-primary, .btn-outline-primary {
+      background: var(--accent-primary);
+      border: none;
+      color: var(--bg-primary);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover, .btn-outline-primary:hover {
+      background: var(--accent-secondary);
+      color: var(--bg-primary);
+    }
+
+    .bg-light {
+      background: var(--bg-secondary) !important;
+      color: var(--text-primary) !important;
+    }
+
+    .list-group-item {
+      background: var(--bg-tertiary) !important;
+      color: var(--text-secondary) !important;
+      border: 1px solid var(--border-color) !important;
+    }
+
+    .meeting-item {
+      border-left: 3px solid var(--accent-primary);
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glow {
+      box-shadow: 0 0 20px rgba(0, 255, 159, 0.15);
+    }
+
+    .cyber-border {
+      border: 1.5px solid var(--accent-secondary) !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      background: var(--bg-secondary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-secondary);
+      border-radius: 4px;
+    }
+
+    /* Estilos para el menú lateral */
+    #sidebar {
+      width: 240px;
+      z-index: 1040;
+      border-right: 1.5px solid var(--border-color);
+    }
+    #sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.7);
+      transition: color 0.3s;
+    }
+    #sidebar .nav-link:hover {
+      color: var(--accent-primary);
+    }
+
+    @media (max-width: 991.98px) {
+      #sidebar {
+        display: none !important;
+      }
+      main {
+        margin-left: 0 !important;
+      }
+    }
+    @media (min-width: 992px) {
+      main {
+        margin-left: 240px !important;
+      }
+    }
+    #sidebar {
+      background: var(--bg-secondary) !important;
+      border-right: 1.5px solid var(--border-color);
+    }
+    #sidebar .nav-link {
+      color: var(--text-secondary) !important;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+    #sidebar .nav-link.active,
+    #sidebar .nav-link:hover {
+      background: var(--accent-primary);
+      color: var(--bg-primary) !important;
+    }
+    #sidebar {
+      transition: transform 0.3s;
+    }
+    @media (max-width: 991.98px) {
+      #sidebar {
+        transform: translateX(-100%);
+        display: block !important;
+      }
+      #sidebar.open {
+        transform: translateX(0);
+      }
+      main {
+        margin-left: 0 !important;
+      }
+      #menuToggle {
+        display: block !important;
+      }
+    }
+    @media (min-width: 992px) {
+      #sidebar {
+        transform: translateX(0);
+        display: block !important;
+      }
+      #menuToggle {
+        display: none !important;
+      }
+      main {
+        margin-left: 240px !important;
+      }
+    }
+
+    .section-slider {
+      display: flex;
+      width: 100%;
+      transition: transform 0.6s cubic-bezier(.77,0,.18,1);
+      will-change: transform;
+      min-height: 80vh;
+    }
+    .section-pane {
+      min-width: 100%;
+      flex-shrink: 0;
+      padding-bottom: 2rem;
+      transition: opacity 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <!-- Botón para abrir/cerrar menú lateral en móvil -->
+  <button id="menuToggle" class="d-lg-none position-fixed top-0 start-0 m-3 p-2 rounded bg-secondary border-0" style="z-index:1051;">
+    <i class="fas fa-bars fa-lg text-white"></i>
+  </button>
+
+  <!-- Menú lateral izquierdo -->
+  <aside id="sidebar" class="position-fixed top-0 start-0 vh-100 bg-secondary" style="width: 240px; z-index: 1040; border-right: 1.5px solid var(--border-color); transform: translateX(0); transition: transform 0.3s;">
+    <nav class="nav flex-column py-4 px-3">
+      <a href="#inicio" class="nav-link text-white-50 mb-2"><i class="fas fa-home me-2"></i>Inicio</a>
+      <a href="#reuniones" class="nav-link text-white-50 mb-2"><i class="fas fa-calendar-alt me-2"></i>Reuniones</a>
+      <a href="#miembros" class="nav-link text-white-50 mb-2"><i class="fas fa-users me-2"></i>Miembros</a>
+      <a href="#noticias" class="nav-link text-white-50 mb-2"><i class="fas fa-bullhorn me-2"></i>Noticias</a>
+      <a href="#contacto" class="nav-link text-white-50 mb-2"><i class="fas fa-envelope me-2"></i>Contacto</a>
+      <a href="#sobre" class="nav-link text-white-50 mb-2"><i class="fas fa-info-circle me-2"></i>Sobre Nosotros</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div id="section-slider" class="section-slider">
+      <div class="section-pane" id="pane-inicio">
+        <!-- Hero / Inicio -->
+        <section class="hero">
+          <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">Consejo de Salud de Alerce</h1>
+            <p class="lead mb-4">Trabajando juntos por una mejor salud comunitaria en Alerce.</p>
+            <a href="#reuniones" class="btn btn-light btn-lg">Ver Próximas Reuniones</a>
+          </div>
+        </section>
+      </div>
+      <div class="section-pane" id="pane-reuniones">
+        <!-- Reuniones -->
+        <section class="py-5">
+          <div class="container">
+            <h2 class="section-title">Reuniones del Consejo</h2>
+            
+            <div class="row">
+              <div class="col-md-6">
+                <h4 class="mb-3"><i class="fas fa-calendar-plus text-primary"></i> Próximas Reuniones</h4>
+                
+                <div class="meeting-item">
+                  <h5>Reunión Ordinaria - Octubre 2025</h5>
+                  <p><strong>Fecha:</strong> 18 de octubre, 2025 - 18:00 hrs</p>
+                  <p><strong>Lugar:</strong> Sala de reuniones CESFAM Alerce</p>
+                  <p><strong>Temas:</strong> Evaluación trimestral, propuestas de mejora en atención pediátrica</p>
+                </div>
+
+                <div class="meeting-item">
+                  <h5>Reunión Extraordinaria - Noviembre 2025</h5>
+                  <p><strong>Fecha:</strong> 8 de noviembre, 2025 - 18:00 hrs</p>
+                  <p><strong>Lugar:</strong> Sala de reuniones CESFAM Alerce</p>
+                  <p><strong>Temas:</strong> Planificación campaña de verano, presupuesto 2026</p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <h4 class="mb-3"><i class="fas fa-file-alt text-primary"></i> Actas Anteriores</h4>
+                
+                <div class="list-group">
+                  <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span><i class="fas fa-file-pdf text-danger"></i> Acta - Septiembre 2025</span>
+                      <i class="fas fa-download"></i>
+                    </div>
+                  </a>
+                  <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span><i class="fas fa-file-pdf text-danger"></i> Acta - Agosto 2025</span>
+                      <i class="fas fa-download"></i>
+                    </div>
+                  </a>
+                  <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span><i class="fas fa-file-pdf text-danger"></i> Acta - Julio 2025</span>
+                      <i class="fas fa-download"></i>
+                    </div>
+                  </a>
+                  <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span><i class="fas fa-file-pdf text-danger"></i> Acta - Junio 2025</span>
+                      <i class="fas fa-download"></i>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="section-pane" id="pane-miembros">
+        <!-- Miembros -->
+        <section class="py-5 bg-light">
+          <div class="container">
+            <h2 class="section-title">Miembros del Consejo</h2>
+            
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="card member-card p-4">
+                  <img src="https://via.placeholder.com/100" alt="María González" class="mx-auto mb-3">
+                  <h5>María González Pérez</h5>
+                  <p class="text-muted mb-2">Presidenta del Consejo</p>
+                  <p class="small">Dirigente vecinal con 15 años de experiencia en participación ciudadana. Comprometida con el acceso equitativo a la salud.</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card member-card p-4">
+                  <img src="https://via.placeholder.com/100" alt="Dr. Carlos Muñoz" class="mx-auto mb-3">
+                  <h5>Dr. Carlos Muñoz Silva</h5>
+                  <p class="text-muted mb-2">Director CESFAM Alerce</p>
+                  <p class="small">Médico familiar con amplia trayectoria en atención primaria. Impulsor de programas preventivos comunitarios.</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card member-card p-4">
+                  <img src="https://via.placeholder.com/100" alt="Rosa Valenzuela" class="mx-auto mb-3">
+                  <h5>Rosa Valenzuela Castro</h5>
+                  <p class="text-muted mb-2">Secretaria</p>
+                  <p class="small">Representante de adultos mayores. Activa promotora de los derechos en salud de la tercera edad.</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card member-card p-4">
+                  <img src="https://via.placeholder.com/100" alt="Juan Sepúlveda" class="mx-auto mb-3">
+                  <h5>Juan Sepúlveda Rojas</h5>
+                  <p class="text-muted mb-2">Tesorero</p>
+                  <p class="small">Contador auditor comprometido con la transparencia y buen uso de recursos públicos en salud.</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card member-card p-4">
+                  <img src="https://via.placeholder.com/100" alt="Patricia Soto" class="mx-auto mb-3">
+                  <h5>Patricia Soto Fernández</h5>
+                  <p class="text-muted mb-2">Consejera</p>
+                  <p class="small">Enfermera y madre de familia. Enfocada en mejorar la atención materno-infantil en la comunidad.</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card member-card p-4">
+                  <img src="https://via.placeholder.com/100" alt="Luis Hernández" class="mx-auto mb-3">
+                  <h5>Luis Hernández Mora</h5>
+                  <p class="text-muted mb-2">Consejero</p>
+                  <p class="small">Profesor y activista comunitario. Promueve la educación en salud y prevención de enfermedades.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="section-pane" id="pane-noticias">
+        <!-- Noticias -->
+        <section class="py-5">
+          <div class="container">
+            <h2 class="section-title">Noticias y Comunicados</h2>
+            
+            <div class="row g-4">
+              <div class="col-md-6 col-lg-4">
+                <article class="card h-100">
+                  <div class="card-body">
+                    <span class="badge bg-success mb-2">Nuevo Programa</span>
+                    <h5 class="card-title">Lanzamiento de Programa de Salud Cardiovascular</h5>
+                    <p class="text-muted small">25 de septiembre, 2025</p>
+                    <p class="card-text">El CESFAM Alerce inicia programa integral de prevención cardiovascular con controles gratuitos y talleres educativos.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Leer más</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 col-lg-4">
+                <article class="card h-100">
+                  <div class="card-body">
+                    <span class="badge bg-info mb-2">Actividad Comunitaria</span>
+                    <h5 class="card-title">Jornada de Vacunación Masiva</h5>
+                    <p class="text-muted small">18 de septiembre, 2025</p>
+                    <p class="card-text">Exitosa jornada de vacunación contra la influenza con más de 500 personas atendidas en la plaza de Alerce.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Leer más</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 col-lg-4">
+                <article class="card h-100">
+                  <div class="card-body">
+                    <span class="badge bg-warning text-dark mb-2">Importante</span>
+                    <h5 class="card-title">Nuevos Horarios de Atención</h5>
+                    <p class="text-muted small">10 de septiembre, 2025</p>
+                    <p class="card-text">A partir de octubre, el CESFAM extenderá su horario de atención hasta las 20:00 hrs los días martes y jueves.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Leer más</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 col-lg-4">
+                <article class="card h-100">
+                  <div class="card-body">
+                    <span class="badge bg-primary mb-2">Logro</span>
+                    <h5 class="card-title">Reconocimiento Regional</h5>
+                    <p class="text-muted small">5 de septiembre, 2025</p>
+                    <p class="card-text">El Consejo de Salud de Alerce recibió reconocimiento por su labor en participación ciudadana efectiva.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Leer más</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 col-lg-4">
+                <article class="card h-100">
+                  <div class="card-body">
+                    <span class="badge bg-success mb-2">Taller</span>
+                    <h5 class="card-title">Taller de Alimentación Saludable</h5>
+                    <p class="text-muted small">28 de agosto, 2025</p>
+                    <p class="card-text">Nutricionista del CESFAM dictará talleres gratuitos sobre alimentación saludable para familias de Alerce.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Leer más</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 col-lg-4">
+                <article class="card h-100">
+                  <div class="card-body">
+                    <span class="badge bg-info mb-2">Convocatoria</span>
+                    <h5 class="card-title">Participa en Nuestras Reuniones</h5>
+                    <p class="text-muted small">20 de agosto, 2025</p>
+                    <p class="card-text">Todas las reuniones del Consejo son abiertas a la comunidad. Tu voz es importante para mejorar nuestra salud.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Leer más</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="section-pane" id="pane-contacto">
+        <!-- Contacto -->
+        <section class="py-5 bg-light">
+          <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            
+            <div class="row">
+              <div class="col-lg-6">
+                <div class="card mb-4">
+                  <div class="card-body">
+                    <h5 class="card-title">Envíanos un mensaje</h5>
+                    <form id="contactForm">
+                      <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre completo</label>
+                        <input type="text" class="form-control" id="nombre" required>
+                      </div>
+                      <div class="mb-3">
+                        <label for="email" class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" id="email" required>
+                      </div>
+                      <div class="mb-3">
+                        <label for="telefono" class="form-label">Teléfono (opcional)</label>
+                        <input type="tel" class="form-control" id="telefono">
+                      </div>
+                      <div class="mb-3">
+                        <label for="asunto" class="form-label">Asunto</label>
+                        <select class="form-select" id="asunto" required>
+                          <option value="">Seleccione...</option>
+                          <option value="consulta">Consulta general</option>
+                          <option value="sugerencia">Sugerencia</option>
+                          <option value="reclamo">Reclamo</option>
+                          <option value="participacion">Quiero participar</option>
+                        </select>
+                      </div>
+                      <div class="mb-3">
+                        <label for="mensaje" class="form-label">Mensaje</label>
+                        <textarea class="form-control" id="mensaje" rows="4" required></textarea>
+                      </div>
+                      <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <div class="card mb-4">
+                  <div class="card-body">
+                    <h5 class="card-title">Información de contacto</h5>
+                    <p><i class="fas fa-map-marker-alt text-primary"></i> <strong>Dirección:</strong><br>
+                    CESFAM Alerce, Calle Principal 123<br>
+                    Alerce, Puerto Montt, Región de Los Lagos</p>
+                    
+                    <p><i class="fas fa-phone text-primary"></i> <strong>Teléfono:</strong><br>
+                    +56 65 2 XXX XXX</p>
+                    
+                    <p><i class="fas fa-envelope text-primary"></i> <strong>Email:</strong><br>
+                    consejo.salud@cesfamalerce.cl</p>
+                    
+                    <p><i class="fas fa-clock text-primary"></i> <strong>Horario de atención:</strong><br>
+                    Lunes a Viernes: 08:00 - 17:00 hrs</p>
+                  </div>
+                </div>
+
+                <div class="alert alert-info">
+                  <i class="fas fa-info-circle"></i> <strong>Participación Ciudadana</strong><br>
+                  Las reuniones del Consejo son abiertas al público. Te invitamos a participar y hacer escuchar tu voz.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="section-pane" id="pane-sobre">
+        <!-- Sobre el Consejo -->
+        <section class="py-5">
+          <div class="container">
+            <h2 class="section-title">Sobre el Consejo</h2>
+            
+            <div class="row">
+              <div class="col-lg-8">
+                <article class="mb-4">
+                  <h4>¿Quiénes somos?</h4>
+                  <p>El Consejo de Desarrollo del CESFAM de Alerce es un órgano de participación ciudadana que representa los intereses de la comunidad en materias de salud pública. Conformado por representantes de organizaciones sociales, funcionarios de salud y vecinos comprometidos, trabajamos para mejorar la calidad y accesibilidad de los servicios de salud en nuestra localidad.</p>
+                </article>
+
+                <article class="mb-4">
+                  <h4>Nuestra Historia</h4>
+                  <p>Constituido en 2018, el Consejo de Salud de Alerce nació de la necesidad de fortalecer la participación comunitaria en las decisiones de salud local. Desde entonces, hemos sido un puente fundamental entre la comunidad y el CESFAM, logrando mejoras significativas en infraestructura, programas preventivos y calidad de atención.</p>
+                  <p>Entre nuestros logros destacan la implementación de horarios extendidos, la creación de programas específicos para adultos mayores, y el fortalecimiento de las redes de derivación con hospitales regionales.</p>
+                </article>
+
+                <article class="mb-4">
+                  <h4>Misión</h4>
+                  <p>Promover la participación activa de la comunidad de Alerce en las decisiones relacionadas con la salud pública, velando por el acceso equitativo, la calidad de atención y el desarrollo continuo del CESFAM, mediante el diálogo constructivo entre autoridades de salud, funcionarios y ciudadanía.</p>
+                </article>
+
+                <article class="mb-4">
+                  <h4>Objetivos</h4>
+                  <ul>
+                    <li>Representar los intereses de la comunidad ante el CESFAM y autoridades de salud</li>
+                    <li>Promover la participación ciudadana en la planificación y evaluación de servicios de salud</li>
+                    <li>Velar por la calidad, equidad y accesibilidad de la atención de salud</li>
+                    <li>Fomentar programas de prevención y promoción de salud comunitaria</li>
+                    <li>Facilitar la comunicación entre el CESFAM y la comunidad</li>
+                    <li>Fiscalizar el uso adecuado de recursos destinados a salud pública</li>
+                    <li>Impulsar iniciativas que mejoren la infraestructura y equipamiento del CESFAM</li>
+                  </ul>
+                </article>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="card mb-4">
+                  <div class="card-body bg-primary text-white">
+                    <h5 class="card-title">¿Quieres participar?</h5>
+                    <p>Todas las personas de la comunidad pueden asistir a nuestras reuniones y hacer escuchar su voz.</p>
+                    <a href="#contacto" class="btn btn-light">Contáctanos</a>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-body">
+                    <h5 class="card-title">Marco Legal</h5>
+                    <p class="small">El Consejo de Desarrollo opera bajo la normativa establecida en:</p>
+                    <ul class="small">
+                      <li>Ley N° 19.378 (Estatuto de Atención Primaria)</li>
+                      <li>Decreto N° 161 (Reglamento de Consejos de Desarrollo)</li>
+                      <li>Normas técnicas del MINSAL</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5><i class="fas fa-heartbeat"></i> Consejo de Salud CESFAM Alerce</h5>
+          <p class="small">Trabajando por una mejor salud para nuestra comunidad</p>
+        </div>
+        <div class="col-md-3">
+          <h6>Enlaces Útiles</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#reuniones" class="text-white-50">Reuniones</a></li>
+            <li><a href="#miembros" class="text-white-50">Miembros</a></li>
+            <li><a href="#noticias" class="text-white-50">Noticias</a></li>
+            <li><a href="#contacto" class="text-white-50">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6>Síguenos</h6>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-white-50"><i class="fab fa-facebook fa-2x"></i></a>
+            <a href="#" class="text-white-50"><i class="fab fa-instagram fa-2x"></i></a>
+            <a href="#" class="text-white-50"><i class="fab fa-twitter fa-2x"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="bg-white-50 my-4">
+      <p class="text-center text-white-50 small mb-0">© 2025 Consejo de Salud CESFAM Alerce - Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Smooth scroll para navegación
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Cerrar menú móvil si está abierto
+          const nav = document.querySelector('.navbar-collapse');
+          if(nav.classList.contains('show')) {
+            bootstrap.Collapse.getInstance(nav).hide();
+          }
+        }
+      });
+    });
+
+    // Manejo del formulario de contacto
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+      this.reset();
+    });
+
+    // Resaltar link activo en navbar al hacer scroll
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section[id]');
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if(scrollY >= sectionTop) current = section.getAttribute('id');
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if(link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Menú lateral responsive
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    menuToggle.addEventListener('click', function() {
+      sidebar.classList.toggle('open');
+    });
+    // Cerrar menú al hacer click fuera en móvil
+    document.addEventListener('click', function(e) {
+      if (window.innerWidth < 992) {
+        if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+          sidebar.classList.remove('open');
+        }
+      }
+    });
+
+    // Slider de secciones
+    // Nombres de las secciones en orden
+    const panes = [
+      "inicio", "reuniones", "miembros", "noticias", "contacto", "sobre"
+    ];
+    const slider = document.getElementById('section-slider');
+    const navLinks = document.querySelectorAll('#sidebar .nav-link, .navbar .nav-link');
+
+    function showPane(section) {
+      const idx = panes.indexOf(section);
+      if (idx === -1) return;
+      slider.style.transform = `translateX(-${idx * 100}%)`;
+
+      // Actualiza el link activo
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${section}`);
+      });
+    }
+
+    // Intercepta clicks en los links de navegación
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const hash = this.getAttribute('href');
+        if (hash && hash.startsWith('#')) {
+          const section = hash.replace('#', '');
+          showPane(section);
+          e.preventDefault();
+          // Cierra el menú lateral en móvil
+          if (window.innerWidth < 992) {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.remove('open');
+          }
+        }
+      });
+    });
+
+    // Muestra la primera sección al cargar
+    showPane('inicio');
+  </script>
+</body>
+</html>
